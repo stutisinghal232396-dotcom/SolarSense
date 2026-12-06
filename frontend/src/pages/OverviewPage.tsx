@@ -60,7 +60,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
       {/* Hero Banner strictly matching Screenshot 3 twilight solar aesthetic */}
       <section className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#1B2036] shadow-panel min-h-[340px] flex items-center">
         <img
-          src="/hero-solar.svg"
+          src={`${import.meta.env.BASE_URL}hero-solar.svg`}
           alt="Photovoltaic solar array at sunset"
           className="absolute inset-0 h-full w-full object-cover pointer-events-none select-none"
         />
