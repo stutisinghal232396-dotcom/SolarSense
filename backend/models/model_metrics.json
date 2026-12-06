@@ -1,0 +1,108 @@
+{
+  "model_version": "mobilenetv3-small-pv-v1.0.0",
+  "architecture": "MobileNetV3-Small (Transfer Learning)",
+  "pretrained_backbone": true,
+  "class_names": [
+    "Clean",
+    "Soiled"
+  ],
+  "input_size": [
+    224,
+    224
+  ],
+  "trained_at": "2026-12-05T19:28:52.638841+00:00",
+  "training_duration_sec": 221.23,
+  "dataset_note": "Evaluated on generated synthetic PV benchmark split; re-train with --data-dir pointing to field-collected clean/ and soiled/ folders for site-specific calibration.",
+  "is_synthetic_benchmark": true,
+  "splits": {
+    "train": 501,
+    "val": 111,
+    "test": 108
+  },
+  "test_metrics": {
+    "num_samples": 108,
+    "accuracy": 0.9537,
+    "precision": 1.0,
+    "recall": 0.9074,
+    "f1_score": 0.9515,
+    "roc_auc": 1.0,
+    "confusion_matrix": {
+      "labels": [
+        "Clean",
+        "Soiled"
+      ],
+      "matrix": [
+        [
+          54,
+          0
+        ],
+        [
+          5,
+          49
+        ]
+      ]
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.4487,
+      "val_accuracy": 0.6216,
+      "val_f1": 0.3824
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2133,
+      "val_accuracy": 0.7027,
+      "val_f1": 0.5714
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1264,
+      "val_accuracy": 0.7297,
+      "val_f1": 0.625
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0799,
+      "val_accuracy": 0.8108,
+      "val_f1": 0.764
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0513,
+      "val_accuracy": 0.8739,
+      "val_f1": 0.8542
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.0341,
+      "val_accuracy": 0.9189,
+      "val_f1": 0.9109
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.0255,
+      "val_accuracy": 0.9279,
+      "val_f1": 0.9216
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.0347,
+      "val_accuracy": 0.9369,
+      "val_f1": 0.932
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.0431,
+      "val_accuracy": 0.9459,
+      "val_f1": 0.9423
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.0228,
+      "val_accuracy": 0.9459,
+      "val_f1": 0.9423
+    }
+  ]
+}

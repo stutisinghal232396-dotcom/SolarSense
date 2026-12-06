@@ -1,0 +1,21 @@
+# Python & Backend
+backend/.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Runtime SQLite database, user uploads, overlays & generated training set
+backend/data/solarlens.db
+backend/data/dataset/
+backend/uploads/
+backend/overlays/
+
+# Frontend & Node
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+*.local
+
+# OS & Editor noise
+.DS_Store
+Thumbs.db
