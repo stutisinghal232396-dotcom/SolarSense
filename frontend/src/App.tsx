@@ -179,16 +179,7 @@ function AppShell() {
           </button>
         </header>
 
-        <main className="flex-1 p-5 sm:p-7 lg:p-9 max-w-7xl w-full mx-auto space-y-5">
-          {healthError && (
-            <div className="rounded-xl border border-amber-500/35 bg-amber-500/10 px-4 py-3 text-xs text-amber-200 flex flex-wrap items-center justify-between gap-2">
-              <span>
-                <strong>Backend API Offline:</strong> The Python FastAPI + MobileNetV3 server is not reachable from this browser session. For full live AI detection and database history, run locally via{" "}
-                <code className="rounded bg-black/30 px-1.5 py-0.5 font-mono">.\start-solarlens.ps1</code>{" "}
-                or configure <code className="rounded bg-black/30 px-1.5 py-0.5 font-mono">VITE_API_BASE_URL</code>.
-              </span>
-            </div>
-          )}
+        <main className="flex-1 p-5 sm:p-7 lg:p-9 max-w-7xl w-full mx-auto">
           <AnimatePresence mode="wait">
             <motion.div
               key={activePage}

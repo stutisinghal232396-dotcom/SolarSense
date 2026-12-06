@@ -419,11 +419,15 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               <div className="rounded-xl border border-white/10 bg-[#171B2D] p-3 space-y-1.5">
                 <p className="text-solar-muted">Inference & Storage</p>
                 <p className="font-semibold text-white">
-                  {(health?.device_in_use ?? "cpu").toUpperCase()} · Python {health?.python_version ?? "3.13"}
+                  {(health?.device_in_use ?? "cpu").toUpperCase()} · {health?.python_version ?? "3.13"}
                 </p>
                 <Badge tone={health?.database_connected ? "sky" : "red"}>
                   <Database className="h-3 w-3" />
-                  {health?.database_connected ? "SQLite Active" : "DB Disconnected"}
+                  {health?.database_connected
+                    ? health?.device_in_use === "wasm"
+                      ? "Browser Storage Active"
+                      : "SQLite Active"
+                    : "DB Disconnected"}
                 </Badge>
               </div>
               <div className="col-span-2 flex flex-wrap gap-2 pt-1">

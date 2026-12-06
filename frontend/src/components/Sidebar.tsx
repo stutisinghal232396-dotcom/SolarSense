@@ -133,7 +133,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-slate-400">
                   <Activity className="h-3.5 w-3.5 text-[#9F8FEF]" />
-                  Backend API
+                  {health?.device_in_use === "wasm" ? "AI Engine" : "Backend API"}
                 </span>
                 <span
                   className={cn(
@@ -147,7 +147,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       backendOnline ? "bg-emerald-400 animate-pulse" : "bg-red-400"
                     )}
                   />
-                  {backendOnline ? "Online" : "Offline"}
+                  {backendOnline
+                    ? health?.device_in_use === "wasm"
+                      ? "Browser WASM"
+                      : "Online"
+                    : "Offline"}
                 </span>
               </div>
               <div className="flex items-center justify-between">
