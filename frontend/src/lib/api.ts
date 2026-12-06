@@ -7,8 +7,25 @@ import type {
   SystemHealth,
 } from "@/types/inspection";
 
+const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
+
+export function resolveApiUrl(path: string): string {
+  if (!path) return path;
+  if (/^https?:\/\//i.test(path)) return path;
+  return `${API_BASE}${path}`;
+}
+
+function withResolvedMedia(item: InspectionResult): InspectionResult {
+  if (!API_BASE) return item;
+  return {
+    ...item,
+    original_image_url: resolveApiUrl(item.original_image_url),
+    overlay_image_url: item.overlay_image_url ? resolveApiUrl(item.overlay_image_url) : null,
+  };
+}
+
 async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(url, init);
+  const res = await fetch(resolveApiUrl(url), init);
   if (!res.ok) {
     let message = `Request failed (${res.status})`;
     try {
@@ -37,11 +54,14 @@ export const api = {
       body: JSON.stringify(payload),
     }),
 
-  getSamples: () => requestJson<SampleImageItem[]>("/api/samples"),
+  getSamples: async () => {
+    const items = await requestJson<SampleImageItem[]>("/api/samples");
+    return API_BASE ? items.map((s) => ({ ...s, image_url: resolveApiUrl(s.image_url) })) : items;
+  },
 
   getAnalytics: () => requestJson<AnalyticsSummary>("/api/analytics"),
 
-  listInspections: (params?: {
+  listInspections: async (params?: {
     label?: string;
     source?: string;
     search?: string;
@@ -55,17 +75,21 @@ export const api = {
     if (params?.limit) qs.set("limit", String(params.limit));
     if (params?.offset) qs.set("offset", String(params.offset));
     const suffix = qs.toString() ? `?${qs.toString()}` : "";
-    return requestJson<InspectionResult[]>(`/api/inspections${suffix}`);
+    const rows = await requestJson<InspectionResult[]>(`/api/inspections${suffix}`);
+    return rows.map(withResolvedMedia);
   },
 
-  getInspection: (id: number) => requestJson<InspectionResult>(`/api/inspections/${id}`),
+  getInspection: async (id: number) =>
+    withResolvedMedia(await requestJson<InspectionResult>(`/api/inspections/${id}`)),
 
-  updateInspectionNotes: (id: number, notes: string) =>
-    requestJson<InspectionResult>(`/api/inspections/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ notes }),
-    }),
+  updateInspectionNotes: async (id: number, notes: string) =>
+    withResolvedMedia(
+      await requestJson<InspectionResult>(`/api/inspections/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ notes }),
+      })
+    ),
 
   deleteInspection: (id: number) =>
     requestJson<{ deleted: boolean; id: number }>(`/api/inspections/${id}`, {
@@ -102,18 +126,22 @@ export const api = {
     if (opts.notes) {
       form.append("notes", opts.notes);
     }
-    return requestJson<InspectionResult>("/api/inspect", {
-      method: "POST",
-      body: form,
-    });
+    return withResolvedMedia(
+      await requestJson<InspectionResult>("/api/inspect", {
+        method: "POST",
+        body: form,
+      })
+    );
   },
 
-  inspectSample: (sampleId: string, manualPanelConfirmed = false) => {
+  inspectSample: async (sampleId: string, manualPanelConfirmed = false) => {
     const form = new FormData();
     form.append("manual_panel_confirmed", String(manualPanelConfirmed));
-    return requestJson<InspectionResult>(`/api/inspect-sample/${sampleId}`, {
-      method: "POST",
-      body: form,
-    });
+    return withResolvedMedia(
+      await requestJson<InspectionResult>(`/api/inspect-sample/${sampleId}`, {
+        method: "POST",
+        body: form,
+      })
+    );
   },
 };
