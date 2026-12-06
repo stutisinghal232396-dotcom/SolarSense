@@ -1,5 +1,7 @@
 # SolarLens AI — Intelligent Solar Panel Soiling Detection
 
+**Live Web App:** [https://stutisinghal232396-dotcom.github.io/SolarSense/](https://stutisinghal232396-dotcom.github.io/SolarSense/) *(Runs the fine-tuned MobileNetV3-Small ONNX model directly in your browser via WebAssembly — no backend setup needed to try it online!)*
+
 **SolarLens AI** is a full-stack computer vision and deep learning web application built to inspect solar photovoltaic (PV) panels for visible dust, dirt, mud streaks, pollen, and bird droppings, estimate visible soiling coverage, and provide actionable maintenance recommendations.
 
 Developed as an Electronics and Communication Engineering (ECE) mini project (**ABES Engineering College, Ghaziabad — Academic Year 2026–27**), SolarLens AI runs 100% locally on Windows using free, open-source software with zero paid APIs or cloud dependencies.
